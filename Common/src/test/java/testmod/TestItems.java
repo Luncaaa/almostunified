@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 
+import java.util.List;
 import java.util.function.BiConsumer;
 
 public class TestItems {
@@ -39,6 +40,12 @@ public class TestItems {
         registerItem.accept("mod_a:silver_ore", new Item(itemProps("mod_a:silver_ore")));
         registerItem.accept("mod_b:silver_ore", new Item(itemProps("mod_b:silver_ore")));
         registerItem.accept("mod_c:silver_ore", new Item(itemProps("mod_c:silver_ore")));
+
+        for (var mod : List.of("testmod", "meka_fake", "ie_fake", "thermal_fake")) {
+            var tinOre = ore(mod + ":tin_ore");
+            registerBlock.accept(mod + ":tin_ore", tinOre);
+            registerItem.accept(mod + ":tin_ore", new BlockItem(tinOre, itemProps(mod + ":tin_ore").useBlockDescriptionPrefix()));
+        }
     }
 
     private static Item.Properties itemProps(String id) {
